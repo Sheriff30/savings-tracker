@@ -1,0 +1,111 @@
+<ng-container *transloco="let t">
+  @if (store.hasFailed()) {
+    <app-load-failed (again)="store.reload()" />
+  } @else if (!store.goals()) {
+    <div class="waiting"><app-spinner class="size-8" /></div>
+  } @else if (goal(); as goal) {
+    @if (facts(); as facts) {
+      <div class="goal-head">
+        <a routerLink="/" class="back"><span class="glyph is-back" aria-hidden="true"></span>{{ t('goal.back') }}</a>
+        @if (goal.isMine) {
+          <div>
+            <button type="button" class="btn is-bare" (click)="handleEdit()">{{ t('goal.edit') }}</button>
+            <button type="button" class="btn is-bare is-danger" (click)="handleDelete()">{{ t('goal.delete') }}</button>
+          </div>
+        }
+        <h1 dir="auto">{{ goal.name }}</h1>
+        <p>
+          <span>{{
+            goal.deadline ? t('card.due', { day: money.day(goal.deadline, 'due') }) : t('card.noDeadline')
+          }}</span>
+          <span>{{ t('goal.created', { day: money.day(goal.createdAt) }) }}</span>
+        </p>
+      </div>
+      <div class="goal-page">
+        <div class="stack">
+          @if (facts.isComplete) {
+            <section class="card is-hot complete" aria-labelledby="complete-title">
+              <span class="medal"><span class="glyph is-check" aria-hidden="true"></span></span>
+              <p class="complete-percent" dir="ltr">100%</p>
+              <h2 id="complete-title">{{ t('goal.complete') }}</h2>
+              <p>
+                {{ t('goal.saved', { amount: money.full(facts.saved), count: goal.deposits.length }) }}
+                @if (facts.isInTime) {
+                  {{ t('goal.inTime', { day: money.day(goal.deadline ?? '', 'due') }) }}
+                }
+              </p>
+              <dl>
+                <div>
+                  <dt>{{ t('goal.deposits') }}</dt>
+                  <dd>{{ goal.deposits.length }}</dd>
+                </div>
+                <div>
+                  <dt>{{ t('goal.totalSaved') }}</dt>
+                  <dd dir="ltr">{{ money.full(facts.saved) }}</dd>
+                </div>
+              </dl>
+            </section>
+          } @else {
+            <section class="card facts" [attr.aria-label]="t('card.progress', { name: goal.name })">
+              <p class="percent" dir="ltr" [class.is-none]="!facts.percent">{{ facts.percent }}%</p>
+              <p class="left">{{ t('goal.remaining', { amount: money.full(facts.left) }) }}</p>
+              <app-progress [percent]="facts.percent" [label]="t('card.progress', { name: goal.name })" />
+              <p>
+                <strong dir="ltr">{{ money.full(facts.saved) }}</strong><span>{{ t('goal.soFar') }}</span>
+              </p>
+              <p>
+                <strong>{{ t('goal.of', { amount: money.full(goal.target) }) }}</strong><span>{{
+                  t('goal.target')
+                }}</span>
+              </p>
+            </section>
+            <app-deposit-form [goal]="goal" (added)="handleSaved()" />
+            <app-plan-card [goal]="goal" (changed)="store.reload()" />
+          }
+        </div>
+        <div class="stack">
+          <section class="history" aria-labelledby="history-title">
+            <header>
+              <h2 id="history-title">{{ t('history.title') }}</h2>
+              <p>{{ t('history.count', { count: goal.deposits.length }) }}</p>
+            </header>
+            <ul>
+              @for (deposit of goal.deposits; track deposit.id) {
+                <li [class.is-out]="deposit.cents < 0">
+                  <span class="history-icon"><span class="glyph is-down" aria-hidden="true"></span></span>
+                  <p>
+                    <strong dir="auto">{{
+                      deposit.note ||
+                        t(deposit.isAuto ? 'history.auto' : deposit.cents < 0 ? 'history.out' : 'history.deposit')
+                    }}</strong>
+                    <span>{{ about(deposit) }}</span>
+                  </p>
+                  <span class="history-amount" dir="ltr">{{ money.signed(deposit.cents) }}</span>
+                  @if (deposit.isMine || goal.isMine) {
+                    <button
+                      type="button"
+                      [attr.aria-label]="
+                        t('history.undo', { amount: money.signed(deposit.cents), day: money.day(deposit.at) })
+                      "
+                      (click)="handleUndo(deposit)"
+                    >
+                      <span class="glyph is-cross" aria-hidden="true"></span>
+                    </button>
+                  }
+                </li>
+              } @empty {
+                <li class="history-none">{{ t('home.noMonths') }}</li>
+              }
+            </ul>
+          </section>
+          <app-together-card [goal]="goal" (changed)="store.reload()" />
+        </div>
+      </div>
+    }
+  } @else {
+    <div class="nothing">
+      <h1>{{ t('goal.missing') }}</h1>
+      <a routerLink="/" class="btn">{{ t('goal.all') }}</a>
+    </div>
+  }
+</ng-container>

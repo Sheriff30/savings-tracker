@@ -1,0 +1,108 @@
+<ng-container *transloco="let t">
+  <h1 class="sr-only">{{ t('home.title') }}</h1>
+  @if (store.hasFailed()) {
+    <app-load-failed (again)="store.reload()" />
+  } @else if (!store.goals()) {
+    <div class="waiting"><app-spinner class="size-8" /></div>
+  } @else {
+    <dl class="sums">
+      <div class="card is-hot">
+        <dt>{{ t('home.total') }}</dt>
+        <dd dir="ltr">{{ money.full(sums().total) }}</dd>
+      </div>
+      <div class="card has-star">
+        <dt>{{ t('home.active') }}</dt>
+        <dd [class.is-none]="!sums().active">{{ sums().active }}</dd>
+      </div>
+      <div class="card has-star">
+        <dt>{{ t('home.done') }}</dt>
+        <dd class="is-done" [class.is-none]="!sums().done">{{ sums().done }}</dd>
+      </div>
+    </dl>
+    <section class="card months" aria-labelledby="months-title">
+      <h2 id="months-title">{{ t('home.months') }}</h2>
+      @if (hasDeposits()) {
+        <ol>
+          @for (month of months(); track month.day) {
+            <li>
+              <span class="bar"><span [style.block-size.%]="month.share * 100"></span></span>
+              <span dir="ltr">{{ money.short(month.cents) }}</span>
+              <strong>{{ money.day(month.day, 'month') }}</strong>
+            </li>
+          }
+        </ol>
+      } @else {
+        <p>{{ t('home.noMonths') }}</p>
+      }
+    </section>
+    <section aria-labelledby="goals-title">
+      <div class="list-head">
+        <h2 id="goals-title">{{ t('home.goals') }}</h2>
+        <button type="button" class="btn is-quiet" [disabled]="!store.goals()?.length" [cdkMenuTriggerFor]="filters">
+          <span class="glyph is-filter" aria-hidden="true"></span>{{ t('home.filters') }}
+          @if (show() !== 'all') {
+            <span class="sr-only">{{ t('shown.' + show()) }}</span><span class="dot" aria-hidden="true"></span>
+          }
+        </button>
+        <button type="button" class="btn is-quiet" [disabled]="!store.goals()?.length" [cdkMenuTriggerFor]="orders">
+          <span class="glyph is-sort" aria-hidden="true"></span>{{ t('home.sort') }}
+        </button>
+      </div>
+      <ng-template #filters>
+        <div cdkMenu class="choices" [attr.aria-label]="t('home.filterBy')">
+          <p role="none">{{ t('home.filterBy') }}</p>
+          <div cdkMenuGroup [attr.aria-label]="t('home.filterBy')">
+            @for (each of shown; track each) {
+              <button
+                type="button"
+                cdkMenuItemRadio
+                [cdkMenuItemChecked]="show() === each"
+                (cdkMenuItemTriggered)="handleShow(each)"
+              >
+                <span class="radio" aria-hidden="true"></span>{{ t('shown.' + each) }}
+              </button>
+            }
+          </div>
+        </div>
+      </ng-template>
+      <ng-template #orders>
+        <div cdkMenu class="choices" [attr.aria-label]="t('home.sort')">
+          <p role="none">{{ t('home.sort') }}</p>
+          <div cdkMenuGroup [attr.aria-label]="t('home.sort')">
+            @for (each of sorts; track each) {
+              <button
+                type="button"
+                cdkMenuItemRadio
+                [cdkMenuItemChecked]="sort() === each"
+                (cdkMenuItemTriggered)="handleSort(each)"
+              >
+                <span class="radio" aria-hidden="true"></span>{{ t('sorts.' + each) }}
+              </button>
+            }
+          </div>
+        </div>
+      </ng-template>
+      @if (!store.goals()?.length) {
+        <div class="nothing">
+          <span class="glyph is-target" aria-hidden="true"></span>
+          <h3>{{ t('home.none') }}</h3>
+          <p>{{ t('home.noneText') }}</p>
+          <button type="button" class="btn" (click)="handleNew()">
+            <span class="glyph is-plus" aria-hidden="true"></span>{{ t('home.first') }}
+          </button>
+        </div>
+      } @else if (list().length) {
+        <ul class="goals">
+          @for (goal of list(); track goal.id) {
+            <li><app-goal-card [goal]="goal" /></li>
+          }
+        </ul>
+      } @else {
+        <div class="nothing">
+          <h3>{{ t('home.noMatch') }}</h3>
+          <a routerLink="/" class="btn is-quiet">{{ t('home.showAll') }}</a>
+        </div>
+      }
+    </section>
+  }
+</ng-container>

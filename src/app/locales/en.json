@@ -1,0 +1,214 @@
+{
+  "app": {
+    "name": "Savings Tracker",
+    "skip": "Skip to content",
+    "other": "العربية",
+    "toLight": "Use the light theme",
+    "toDark": "Use the dark theme"
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "notification": "Notification",
+    "page": "Page {page}",
+    "nextPage": "Next page",
+    "previousPage": "Previous page",
+    "pages": "Pages",
+    "loadFailed": "We couldn’t load this.",
+    "save": "Save",
+    "delete": "Delete"
+  },
+  "nav": {
+    "main": "Main menu",
+    "open": "Open the menu"
+  },
+  "account": {
+    "open": "{name}’s account",
+    "signOut": "Sign out",
+    "guest": "Your account",
+    "visitor": "You’re a guest",
+    "visitorHint": "An account keeps what you make here.",
+    "signedOut": "You’re signed out."
+  },
+  "auth": {
+    "name": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "login": {
+      "title": "Sign in",
+      "text": "Welcome back. Sign in to continue.",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "new": "New here?"
+    },
+    "signUp": {
+      "title": "Create an account",
+      "text": "It takes a minute.",
+      "submit": "Create the account",
+      "have": "Already have an account?",
+      "confirm": "Check {email} for a link to confirm your account, then sign in."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "text": "Enter your email and we’ll send you a link to choose a new one.",
+      "submit": "Send the link",
+      "sent": "If there is an account for {email}, a link is on its way.",
+      "back": "Back to signing in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "password": "New password",
+      "submit": "Save the password",
+      "again": "Send a new link"
+    }
+  },
+  "errors": {
+    "required": "This can’t be empty.",
+    "email": "Enter a valid email address.",
+    "minLength": "Use at least {minLength} characters.",
+    "maxLength": "Use {maxLength} characters at most.",
+    "badCredentials": "The email or password is incorrect.",
+    "weakPassword": "That password is too easy to guess. Try a longer one.",
+    "expiredLink": "This link has expired or was already used. Ask for a new one.",
+    "connection": "That didn’t go through. Check your connection and try again.",
+    "amount": "Amount must be greater than $0",
+    "tooMuch": "There isn’t that much in it."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "It may have moved, or the address has a typo.",
+    "home": "Go home"
+  },
+  "motto": "A little, often, gets you there.",
+  "form": {
+    "new": "New goal",
+    "edit": "Edit goal",
+    "name": "Goal name",
+    "nameHint": "e.g. New laptop",
+    "target": "Target amount",
+    "deadline": "Deadline (optional)",
+    "create": "Create goal",
+    "save": "Save changes"
+  },
+  "home": {
+    "title": "Your savings",
+    "total": "Total savings",
+    "active": "Active goals",
+    "done": "Goals completed",
+    "months": "Monthly deposits",
+    "noMonths": "No deposits yet",
+    "goals": "Your goals",
+    "filters": "Filters",
+    "sort": "Sort by",
+    "filterBy": "Filter by status",
+    "none": "No goals yet",
+    "noneText": "Start saving for something that matters. Create your first goal and track your progress.",
+    "first": "Create your first goal",
+    "noMatch": "No goals like that",
+    "showAll": "Show all goals"
+  },
+  "shown": {
+    "all": "All goals",
+    "progress": "In progress",
+    "completed": "Completed",
+    "new": "Not started"
+  },
+  "sorts": {
+    "recent": "Recently added",
+    "deadline": "Deadline (soonest first)",
+    "most": "Progress (highest first)",
+    "least": "Progress (lowest first)",
+    "amount": "Amount saved (highest first)",
+    "name": "Alphabetical (A–Z)"
+  },
+  "card": {
+    "complete": "Complete",
+    "progress": "Saved for {name}",
+    "of": "of",
+    "due": "Due {day}",
+    "noDeadline": "No deadline",
+    "people": "alone | {count} person | {count} people"
+  },
+  "goal": {
+    "tab": "Goal",
+    "back": "Back",
+    "all": "All goals",
+    "edit": "Edit goal",
+    "delete": "Delete goal",
+    "deleteTitle": "Delete {name}?",
+    "deleteText": "This will permanently delete this goal and all its deposit history. This cannot be undone.",
+    "created": "Created {day}",
+    "complete": "Goal Complete",
+    "saved": "You saved {amount}. | You saved {amount} in {count} deposit. | You saved {amount} across {count} deposits.",
+    "inTime": "Finished before your {day} deadline.",
+    "deposits": "Deposits",
+    "totalSaved": "Total saved",
+    "remaining": "{amount} remaining",
+    "soFar": "Saved so far",
+    "of": "of {amount}",
+    "target": "Target",
+    "missing": "This goal isn’t here"
+  },
+  "deposit": {
+    "title": "Add deposit",
+    "outTitle": "Take money out",
+    "in": "Add a deposit instead",
+    "out": "Take money out",
+    "amount": "Amount",
+    "note": "Note (optional)",
+    "hint": "e.g. Monthly savings",
+    "outHint": "e.g. The car broke down",
+    "add": "Add funds",
+    "take": "Take it out",
+    "done": "Your goal is up to date.",
+    "tooMuch": "Some of it has been taken out already, so it can’t go."
+  },
+  "history": {
+    "title": "Deposit history",
+    "count": "no deposits | {count} deposit | {count} deposits",
+    "deposit": "Deposit",
+    "auto": "By itself",
+    "out": "Taken out",
+    "by": "{day}, {name}",
+    "undo": "Delete {amount} of {day}",
+    "undoTitle": "Delete this one?",
+    "undoText": "{amount} will be gone from the history, as if it never was."
+  },
+  "plan": {
+    "title": "Will you make it?",
+    "pace": "Lately you put in about {amount} a month. That gets you there in {day}.",
+    "noPace": "Nothing has gone in lately, so there is no telling when.",
+    "late": "That is too late for {day}: it takes {amount} a month.",
+    "early": "That is in time for {day}.",
+    "whatIf": "What if it were {amount} a month?",
+    "then": "Then you’d have it in {day}.",
+    "auto": "Put in by itself",
+    "often": "How often",
+    "everyMonth": "every month",
+    "everyWeek": "every week",
+    "start": "Start",
+    "stop": "Stop it",
+    "month": "{amount} goes in by itself every month. Next: {day}.",
+    "week": "{amount} goes in by itself every week. Next: {day}."
+  },
+  "together": {
+    "title": "Save together",
+    "text": "For a trip or a present: send a link, and each puts in what they can.",
+    "name": "Your name",
+    "nameFirst": "Write your name first",
+    "share": "Share it",
+    "copy": "Copy the link again",
+    "copied": "The link is copied. Send it to whoever is in.",
+    "leave": "Leave this goal"
+  },
+  "join": {
+    "tab": "An invitation",
+    "asks": "{name} is saving for this, and asks you to chip in.",
+    "sofar": "{saved} of {target} so far",
+    "name": "Your name",
+    "in": "Save together",
+    "open": "Open it",
+    "missing": "This link leads to no goal"
+  }
+}

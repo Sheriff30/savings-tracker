@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <base href="/" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Goals to save for, alone or together, and an honest word on whether you will make it." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>Savings Tracker</title>
+    <script>
+      // Before the first paint: the theme and the direction the person chose last time.
+      try {
+        document.documentElement.classList.toggle('dark', true);
+        if (localStorage.getItem('language') === 'ar')
+          Object.assign(document.documentElement, { lang: 'ar', dir: 'rtl' });
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

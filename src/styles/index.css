@@ -1,0 +1,52 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/cairo';
+@import '@fontsource-variable/spline-sans-mono';
+@import '@fontsource-variable/bricolage-grotesque';
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@angular/cdk/overlay-prebuilt.css';
+
+@import './palette.css';
+@import './tokens.css';
+@import './accent.css';
+@import './theme.css';
+@import './utilities.css';
+@import './motion.css';
+@import './site.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-brand-sans: 'Inter Variable';
+  --font-brand-arabic: 'Cairo Variable';
+  --font-brand-mono: 'Spline Sans Mono Variable';
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-fg;
+  }
+
+  [dir='rtl'] body {
+    line-height: 1.7;
+  }
+}
+
+@theme inline {
+  --font-display: 'Bricolage Grotesque Variable', var(--font-brand-arabic), system-ui, sans-serif;
+}
+
+@theme inline {
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* The landing page's own sizes. */
+  --text-5xl: 3.25rem;
+  --text-5xl--line-height: 1.05;
+  --text-6xl: 4rem;
+  --text-6xl--line-height: 1.02;
+  --text-7xl: 5rem;
+  --text-7xl--line-height: 0.98;
+}
