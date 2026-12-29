@@ -2,7 +2,7 @@
 
 Goals to save for, alone or together, and an honest word on whether you will make it.
 
-**Live:** https://LIVE
+**Live:** https://savings-tracker-mu-henna.vercel.app
 
 ## What it does
 
